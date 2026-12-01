@@ -15,7 +15,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Micromania Product API](#micromania-product-api) | `/v2/micromania/product` | 2 | Read one Micromania product from its URL or product id. You get the price, brand, EAN, platform, and stock. |
+| [Micromania Product API](#micromania-product-api) | `/v2/micromania/product` | 1 | Read one Micromania product from its URL or product id. You get the price, brand, EAN, platform, and stock. |
 | [Micromania Search API](#micromania-search-api) | `/v2/micromania/search` | 2 | Search Micromania for a keyword or a Search-Show URL. Each card has the product id, name, brand, EAN, price, and stock. |
 
 ## Table of contents
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Micromania product from its URL or product id. You get the price, brand, EAN, platform, and stock.
 
-`GET | POST https://api.piloterr.com/v2/micromania/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/micromania/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -364,7 +364,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/micromania/product` **2**, `/v2/micromania/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/micromania/product` **1**, `/v2/micromania/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Micromania API return?
 
@@ -403,9 +403,9 @@ Use Piloterr from your own language with a typed client:
 - [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
 - [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
 - [Action Scraper API](https://github.com/piloterr/action-scraper)
+- [Adidas Scraper API](https://github.com/piloterr/adidas-scraper)
+- [Aeromotors Scraper API](https://github.com/piloterr/aeromotors-scraper)
 - [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
-- [Alibaba Scraper API](https://github.com/piloterr/alibaba-scraper)
-- [AliExpress Scraper API](https://github.com/piloterr/aliexpress-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
