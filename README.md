@@ -8,15 +8,15 @@
 
 The **Piloterr Micromania Scraper API** lets you extract public data from Micromania as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Micromania Product API** — Read one Micromania product from its URL or product id.
-- **Micromania Search API** — Search Micromania for a keyword or a Search-Show URL.
+- **Micromania Product API** — Micromania product API: read one Micromania product page from its URL or product id, with price, brand, EAN, platform and stock.
+- **Micromania Search API** — Micromania search API: search micromania.fr by keyword or search URL, with product id, name, brand, EAN, price and stock for each result.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Micromania Product API](#micromania-product-api) | `/v2/micromania/product` | 100 | Read one Micromania product from its URL or product id. You get the price, brand, EAN, platform, and stock. |
-| [Micromania Search API](#micromania-search-api) | `/v2/micromania/search` | 200 | Search Micromania for a keyword or a Search-Show URL. Each card has the product id, name, brand, EAN, price, and stock. |
+| [Micromania Product API](#micromania-product-api) | `/v2/micromania/product` | 100 | Micromania product API |
+| [Micromania Search API](#micromania-search-api) | `/v2/micromania/search` | 200 | Micromania search API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Micromania Product API
 
-Read one Micromania product from its URL or product id. You get the price, brand, EAN, platform, and stock.
+Micromania product API: read one Micromania product page from its URL or product id, with price, brand, EAN, platform and stock.
 
 `GET | POST https://api.piloterr.com/v2/micromania/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -177,7 +177,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Micromania Search API
 
-Search Micromania for a keyword or a Search-Show URL. Each card has the product id, name, brand, EAN, price, and stock.
+Micromania search API: search micromania.fr by keyword or search URL, with product id, name, brand, EAN, price and stock for each result.
 
 `GET | POST https://api.piloterr.com/v2/micromania/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
