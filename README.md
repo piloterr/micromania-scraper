@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Micromania Scraper API by Piloterr – scrape Micromania data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=micromania-scraper"><img src="images/banner.png" alt="Micromania Scraper API by Piloterr – scrape Micromania data as JSON" width="100%"></a>
 </p>
 
 # Micromania Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=micromania-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Micromania Scraper API** lets you extract public data from Micromania as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=micromania-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -55,8 +55,8 @@ Micromania product API: read one Micromania product page from its URL or product
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Product URL or the numeric Micromania id. A keyword or a search URL returns 400. |
-| `return_page_source` | boolean | — | When true, returns the raw HTML instead of the parsed JSON. |
+| `query` | string | ✅ | Micromania product URL or product id. A keyword or a search URL returns 400. |
+| `return_page_source` | boolean | — | When true, returns the page HTML instead of the parsed JSON. |
 
 ### Python example
 
@@ -159,21 +159,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `ean` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `price` | number |  |
-| `images` | string[] |  |
-| `currency` | string |  |
-| `in_stock` | boolean |  |
-| `platform` | string |  |
-| `condition` | string |  |
-| `categories` | string[] |  |
-| `product_id` | string |  |
-| `description` | string |  |
-| `release_date` | string |  |
-| `price_display` | string |  |
+| `ean` | string | EAN barcode, leading zeros kept. |
+| `url` | string | Address of the page that was read. |
+| `name` | string | Product name. |
+| `brand` | string | Brand shown on the page. |
+| `price` | number | Price in euros. |
+| `images` | string[] | Product image URLs, up to 8. |
+| `currency` | string | EUR, present with a price. |
+| `in_stock` | boolean | False when out of stock or open for pre-order only. |
+| `platform` | string | Gaming platform. |
+| `condition` | string | neuf, reconditionné or occasion. |
+| `categories` | string[] | Breadcrumb categories. |
+| `product_id` | string | Micromania product id. |
+| `description` | string | Product description text. |
+| `release_date` | string | Release date as printed on the page, in French. |
+| `price_display` | string | Price as shown on the page. |
 
 ## Micromania Search API
 
@@ -185,9 +185,9 @@ Micromania search API: search micromania.fr by keyword or search URL, with produ
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a Micromania Search-Show URL. A product URL returns 400. |
-| `page` | number | — | Page number, from 1. Default is 1. Page 2 is sent as page=2. |
-| `return_page_source` | boolean | — | When true, returns the raw HTML instead of the parsed JSON. |
+| `query` | string | ✅ | Keyword or a Micromania search URL. A product URL returns 400. |
+| `page` | number | — | Result page number, from 1. Default is 1. |
+| `return_page_source` | boolean | — | When true, returns the page HTML instead of the parsed JSON. |
 
 ### Python example
 
@@ -301,7 +301,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Product cards: position, product_id, name, brand, ean, url, image, price, price_display, currency, in_stock, condition, badge, release_date. |
 | `results[].ean` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -315,7 +315,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].condition` | string |  |
 | `results[].product_id` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next page URL. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -349,7 +349,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Micromania plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Micromania plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=micromania-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -365,7 +365,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/micromania/product` **100**, `/v2/micromania/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/micromania/product` **100**, `/v2/micromania/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=micromania-scraper) for plans.
 
 ### What data does the Micromania API return?
 
@@ -412,20 +412,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=micromania-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=micromania-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=micromania-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=micromania-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Micromania is a trademark of its respective owner. This repository is not affiliated with or endorsed by Micromania. Examples are released under the MIT license.</sub>
